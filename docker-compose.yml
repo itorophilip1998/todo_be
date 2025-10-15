@@ -11,7 +11,7 @@ services:
       - /usr/src/app/node_modules
     environment:
       NODE_ENV: development
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/nestdb
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5431/nestdb
     depends_on:
       - postgres
     restart: always
@@ -23,7 +23,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: nestdb
+      POSTGRES_DB: todoDB
     ports:
       - "5432:5432"
     volumes:
