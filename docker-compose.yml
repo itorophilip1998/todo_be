@@ -1,3 +1,4 @@
+
 services:
   api:
     build:
@@ -11,7 +12,7 @@ services:
       - /usr/src/app/node_modules
     environment:
       NODE_ENV: development
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5431/nestdb
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/todoDB
     depends_on:
       - postgres
     restart: always
@@ -25,12 +26,12 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: todoDB
     ports:
-      - "5432:5432"
+      - "5431:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
   pgadmin:
-    image: dpage/pgadmin4
+    image:  dpage/pgadmin4:latest
     container_name: nest-pgadmin
     restart: always
     environment:
